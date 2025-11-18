@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القائمة الرقمية لمطعمك</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="restaurant-header">
+        <h1>🍽️ مطعم ASMAE</h1>
+        <p>نقدم أشهى الأطباق بجودة عالية.</p>
+    </header>
+
+    <nav class="category-nav">
+        <a href="#appetizers">مقبلات</a>
+        <a href="#main-dishes">رئيسية</a>
+        <a href="#desserts">حلويات</a>
+    </nav>
+
+    <main class="menu-container">
+
+        <section class="category" id="appetizers">
+            <h2>🔥 المقبلات</h2>
+            
+            <div class="menu-item" data-name="حمص بالطحينة" data-price="45">
+                <img src="4444.jpeg" alt="صورة طبق الحمص">
+                <div class="item-details">
+                    <h3>حمص بالطحينة</h3>
+                    <p class="description">طبق تقليدي محضّر من أجود أنواع الحمص والطحينة وعصير الليمون الطازج.</p>
+                    <span class="tags">نباتي | جديد</span>
+                </div>
+                <span class="price">45 درهم</span>
+                <button class="add-btn" onclick="addToCart(this)">إضافة للطلب</button>
+            </div>
+
+            <div class="menu-item" data-name="سلطة قيصر" data-price="50">
+                <img src="333.jpeg" alt="صورة السلطة">
+                <div class="item-details">
+                    <h3>سلطة قيصر</h3>
+                    <p class="description">أوراق الخس الطازجة مع صلصة القيصر الخاصة وقطع الخبز المحمص.</p>
+                    <span class="tags">الأكثر طلباً</span>
+                </div>
+                <span class="price">50 درهم</span>
+                <button class="add-btn" onclick="addToCart(this)">إضافة للطلب</button>
+            </div>
+            
+        </section>
+        
+        <section class="category" id="main-dishes">
+            <h2>🥩 الأطباق الرئيسية</h2>
+
+            <div class="menu-item" data-name="شرائح ستيك الريب آي" data-price="180">
+                <img src="22.jpeg" alt="صورة ستيك">
+                <div class="item-details">
+                    <h3>شرائح ستيك الريب آي</h3>
+                    <p class="description">شريحة 300 جرام من لحم الريب آي المشوي.</p>
+                    <span class="tags">حار 🔥 | توصية الشيف</span>
+                </div>
+                <span class="price">180 درهم</span>
+                <button class="add-btn" onclick="addToCart(this)">إضافة للطلب</button>
+            </div>
+            
+        </section>
+
+        <section class="category" id="desserts">
+            <h2>🍰 الحلويات</h2>
+            <div class="menu-item" data-name="تيراميسو كلاسيك" data-price="60">
+                <img src="1.jpeg" alt="تيراميسو">
+                <div class="item-details">
+                    <h3>تيراميسو كلاسيك</h3>
+                    <p class="description">طبقات من بسكويت الليدي فنجر والكريمة الإيطالية الغنية بالقهوة.</p>
+                </div>
+                <span class="price">60 درهم</span>
+                <button class="add-btn" onclick="addToCart(this)">إضافة للطلب</button>
+            </div>
+        </section>
+
+    </main>
+    
+    <div id="cart-summary" class="cart-summary">
+        <span id="cart-count">0</span>
+        <button id="view-cart-btn" onclick="showCartModal()">
+            عرض الطلب (<span id="cart-total-display">0</span> درهم)
+        </button>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="hideCartModal()">&times;</span>
+            <h2>ملخص طلبك</h2>
+
+            <div class="table-input-group">
+                <label for="table-number">رقم الطاولة:</label>
+                <input type="number" id="table-number" min="1" max="5" placeholder="أدخل رقم الطاولة (1-5)" required>
+            </div>
+            
+            <ul id="cart-items-list" class="cart-items-list">
+                </ul>
+            <p>الإجمالي: <span id="modal-cart-total">0</span> درهم</p>
+            <button class="checkout-btn" onclick="sendOrder()">إرسال الطلب الآن</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 مطعم ASMAE . جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
